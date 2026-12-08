@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeleNuvio - My Videos</title>
+<style>
+  body { margin:0; font-family:system-ui,sans-serif; background:#0f1117; color:#eef0f5; }
+  main { max-width:900px; margin:auto; padding:24px 16px; }
+  h1 { margin:0 0 4px; }
+  p { color:#a6adbb; }
+  video { width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; }
+  #list { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; margin-top:16px; }
+  button { background:#1b1f2a; color:inherit; border:1px solid #2c3242; border-radius:10px; padding:16px; text-align:left; font:inherit; cursor:pointer; }
+  button[aria-current="true"] { border-color:#7c8cff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TeleNuvio</h1>
+  <p>My personal video page.</p>
+  <video id="player" controls playsinline preload="metadata"></video>
+  <p id="status">Choose a video below.</p>
+  <div id="list"></div>
+</main>
+<script>
+  // Add your videos here. Use MP4 (H.264 video + AAC audio).
+  // "src" is a file in your repository (videos/name.mp4) or a full https:// link to an MP4.
+  const videos = [
+    { title: "My first video", src: "videos/video1.mp4" },
+    { title: "My second video", src: "videos/video2.mp4" }
+  ];
+
+  const player = document.getElementById("player");
+  const status = document.getElementById("status");
+  const list = document.getElementById("list");
+
+  videos.forEach(v => {
+    const b = document.createElement("button");
+    b.textContent = v.title;
+    b.onclick = () => {
+      list.querySelectorAll("button").forEach(x => x.removeAttribute("aria-current"));
+      b.setAttribute("aria-current", "true");
+      status.textContent = "Now playing: " + v.title;
+      player.src = v.src;
+      player.play().catch(() => {});
+    };
+    list.appendChild(b);
+  });
+
+  player.addEventListener("error", () => {
+    status.textContent = "Could not load this video. Check the file name and format.";
+  });
+</script>
+</body>
+</html>
